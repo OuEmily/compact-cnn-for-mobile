@@ -1,0 +1,21 @@
+# Данные и веса моделей (передаём через Google Drive / Kaggle / HF)
+data/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+
+# Python и виртуальные окружения
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Системные и IDE файлы
+.DS_Store
+.vscode/
+.idea/
