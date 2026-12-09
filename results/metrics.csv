@@ -1,9 +1,0 @@
-experiment,model,method,accuracy,params_m,size_mb,cpu_latency_ms,notes
-teacher_resnet50,ResNet-50,Pretrained + Fine-tune,98.93,23.53,90.06,,Учитель (эталон)
-student_clean,ResNet-18,С нуля (без KD),85.17,11.18,42.73,,Baseline с нуля
-student_kd_T2_a05,ResNet-18,"KD (с нуля, T=2.0, alpha=0.5)",85.89,11.18,42.73,,Grid Search
-student_kd_T4_a05,ResNet-18,"KD (с нуля, T=4.0, alpha=0.5)",86.17,11.18,42.73,,Базовая KD
-student_kd_T6_a05,ResNet-18,"KD (с нуля, T=6.0, alpha=0.5)",86.17,11.18,42.73,,Grid Search
-student_kd_T4_a02,ResNet-18,"KD (с нуля, T=4.0, alpha=0.2)",86.90,11.18,42.73,,Лучшая KD с нуля (+1.73%)
-student_pretrained,ResNet-18,Pretrained (без KD),97.43,11.18,42.73,,Baseline pretrained
-student_pretrained_kd,ResNet-18,"Pretrained + KD (T=4.0, alpha=0.2)",98.06,11.18,42.73,,Лучший Ученик (+0.63%)

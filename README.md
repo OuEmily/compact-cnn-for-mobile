@@ -69,14 +69,25 @@ pip install -r requirements.txt
 
 | Модель | Метод | Accuracy (%) | Параметры (M) | Размер (МБ) | CPU Latency (мс) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| ResNet-50 (Teacher) | Pretrained + Fine-tune | 98.93 | 23.53 | 90.06 | — |
-| ResNet-18 (Student) | С нуля | 85.17 | 11.18 | 42.73 | — |
-| ResNet-18 (Student) | С нуля + KD (`T=4.0, alpha=0.2`) | 86.90 | 11.18 | 42.73 | — |
-| ResNet-18 (Student) | Pretrained | 97.43 | 11.18 | 42.73 | — |
-| ResNet-18 (Student) | Pretrained + KD (`T=4.0, alpha=0.2`) | 98.06 | 11.18 | 42.73 | — |
+| ResNet-50 (Teacher) | Pretrained + Fine-tune | 98.93 | 23.53 | 90.06 | 82.1 |
+| ResNet-18 (Student) | С нуля | 85.17 | 11.18 | 42.73 | 46.7 |
+| ResNet-18 (Student) | С нуля + KD (`T=4.0, alpha=0.2`) | 86.90 | 11.18 | 42.73 | 36.6 |
+| ResNet-18 (Student) | Pretrained | 97.43 | 11.18 | 42.73 | 36.7 |
+| ResNet-18 (Student) | Pretrained + KD (`T=4.0, alpha=0.2`) | 98.06 | 11.18 | 42.73 | 36.4 |
 | ResNet-18 (Student) | Structural Pruning | — | — | — | — |
-| ResNet-18 (Student) | INT8 PTQ (ONNX) | — | — | — | — |
+| ResNet-18 (Student) | INT8 PTQ static (ONNX) | 98.01 | 11.18 | 10.78 | 28.0 |
+| ResNet-18 (Student) | INT8 PTQ dynamic (ONNX) | 98.09 | 11.18 | 10.71 | 137.9 |
+| ResNet-18 (Combo) | KD + INT8 static | 98.01 | 11.18 | 10.78 | 28.0 |
 | ResNet-18 (Combo) | KD + Pruning + INT8 | — | — | — | — |
+
+### Квантизация (этап 3)
+
+Подробный протокол и все форматы — в `experiments/03_quantization_eval.ipynb`, машинные результаты — в `results/quantization_metrics.csv`, график Парето — `results/plots/pareto_frontier.png`.
+
+- **Static INT8 (QDQ)** — лучший выбор для учеников: точность ResNet-18 меняется в пределах ±0.1 п.п., размер 42.7 → 10.8 МиБ, latency ≈37 → ≈28 мс.
+- **Учитель (ResNet-50) чувствителен к static INT8:** 98.93% → 90.3% (per-channel MinMax, калибровка 500 изображений). Для крупных моделей нужен QAT.
+- **Dynamic INT8 на CPU невыгоден:** при точности, близкой к FP32, он в 3–4 раза медленнее static и FP32 (ResNet-18: ≈133 vs ≈28 мс).
+- **Combo `KD + INT8 static`:** 98.01% при 10.78 МиБ и ≈28 мс — финальная модель для мобильного CPU.
 
 ---
 
