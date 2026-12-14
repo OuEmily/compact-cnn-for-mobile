@@ -67,14 +67,19 @@ pip install -r requirements.txt
 
 ## Итоговые результаты (таблица команды)
 
-| Модель | Метод | Accuracy (%) | Параметры (M) | Размер (МБ) | CPU Latency (мс) |
+| Модель | Метод | Accuracy (%) | Параметры (M) | Размер (МиБ) | CPU Latency (мс) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | ResNet-50 (Teacher) | Pretrained + Fine-tune | 98.93 | 23.53 | 90.06 | 82.1 |
 | ResNet-18 (Student) | С нуля | 85.17 | 11.18 | 42.73 | 46.7 |
 | ResNet-18 (Student) | С нуля + KD (`T=4.0, alpha=0.2`) | 86.90 | 11.18 | 42.73 | 36.6 |
 | ResNet-18 (Student) | Pretrained | 97.43 | 11.18 | 42.73 | 36.7 |
 | ResNet-18 (Student) | Pretrained + KD (`T=4.0, alpha=0.2`) | 98.06 | 11.18 | 42.73 | 36.4 |
-| ResNet-18 (Student) | Structural Pruning | — | — | — | — |
+| ResNet-18 (Student) | KD + Unstructured Pruning (40%) | 97.35 | 11.18 | 42.73 | — |
+| ResNet-18 (Student) | KD + Structural Pruning (20%) | 96.03 | 7.13 | 27.27 | — |
+| ResNet-18 (Student) | KD + Structural Pruning (40%) | 93.55 | 4.01 | 15.38 | — |
+| ResNet-50 (Teacher) | Unstructured Pruning (40%) | 98.47 | 23.53 | 90.06 | — |
+| ResNet-50 (Teacher) | Structural Pruning (20%) | 97.17 | 15.02 | 57.56 | — |
+| ResNet-50 (Teacher) | Structural Pruning (40%) | 92.66 | 8.46 | 32.50 | — |
 | ResNet-18 (Student) | INT8 PTQ static (ONNX) | 98.01 | 11.18 | 10.78 | 28.0 |
 | ResNet-18 (Student) | INT8 PTQ dynamic (ONNX) | 98.09 | 11.18 | 10.71 | 137.9 |
 | ResNet-18 (Combo) | KD + INT8 static | 98.01 | 11.18 | 10.78 | 28.0 |
