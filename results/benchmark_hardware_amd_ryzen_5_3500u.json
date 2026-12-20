@@ -29,6 +29,6 @@
   "torch": "2.15.0+cpu",
   "onnx": "1.23.2",
   "onnxruntime": "1.32.0",
-  "os": "Linux 7.0.0-38-generic",
+  "os": "Linux 7.0.0-44-generic",
   "machine": "x86_64"
 }
